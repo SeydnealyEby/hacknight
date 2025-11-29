@@ -73,7 +73,6 @@ TEMPLATES = [
 ]
 
 #WSGI_APPLICATION = 'hacknight.wsgi.application'
-ASGI_APPLICATION = 'hacknight.asgi.application'
 
 
 # Database
@@ -140,12 +139,13 @@ REST_FRAMEWORK = {
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+ASGI_APPLICATION = "hacknight.asgi.application"
 
 CHANNEL_LAYERS = {
     "default": {
-        "BACKEND": "channels_redis.core.RedisChannelLayer",
-        "CONFIG": {
-            "hosts": [("127.0.0.1", 6379)],
-        },
-    },
+        "BACKEND": "channels.layers.InMemoryChannelLayer"  # parfait en local
+    }
 }
+
+
+

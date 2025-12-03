@@ -3,7 +3,7 @@ from .models import MapPoint, Submission, Team, Challenge
 from .serializers import MapPointSerializer, SubmissionSerializer, TeamSerializer, ChallengeSerializer
 from rest_framework.permissions import IsAuthenticated
 from .permissions import IsAdminOrReadOnly
-from .models import Vote
+from .models import Vote  
 from .serializers import VoteSerializer
 from rest_framework.decorators import action
 from rest_framework.response import Response

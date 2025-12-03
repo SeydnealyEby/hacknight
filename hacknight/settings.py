@@ -133,6 +133,17 @@ REST_FRAMEWORK = {
     )
 }
 
+# settings.py  (add or change these lines)
+
+from datetime import timedelta
+
+SIMPLE_JWT = {
+    "ACCESS_TOKEN_LIFETIME": timedelta(days=7),     # now 7 days
+    "REFRESH_TOKEN_LIFETIME": timedelta(days=30),   # refresh 30 days
+    "ROTATE_REFRESH_TOKENS": False,
+    "BLACKLIST_AFTER_ROTATION": False,
+}
+
 
 
 

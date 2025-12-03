@@ -1,0 +1,79 @@
+pip install django djangorestframework
+
+django-admin startproject hacknight (.)
+python manage.py startapp core
+
+c'est quio "core/serializers.py
+"
+
+pip install djangorestframework-simplejwt
+
+
+
+# Ajoute ces apps
+INSTALLED_APPS += [
+    'channels',
+    'django_eventstreaming',  # optionnel mais ultra pratique
+]
+
+# Remplace WSGI par ASGI
+ASGI_APPLICATION = 'hacknight.asgi.application'
+
+# Redis (même en local avec docker ou redis://localhost)
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels_redis.core.RedisChannelLayer",
+        "CONFIG": {
+            "hosts": [("127.0.0.1", 6379)],
+        },
+    },
+}
+
+
+
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2NDQ2MzA1NywiaWF0IjoxNzY0Mzc2NjU3LCJqdGkiOiJmODJmYzA3MDQ4YmI0NjU2OTQ4MWFhZmUzOTgzZDU4MSIsInVzZXJfaWQiOiIxIn0.uNuffNQoIcUYX-3WzNFh9foPt3m0UzdaWHYCbrlpDqw",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY0Mzc2OTU3LCJpYXQiOjE3NjQzNzY2NTgsImp0aSI6ImM2YzcxYjU2MzllYzQ4NmY5M2ZiMTI0ZmEwN2NkODhiIiwidXNlcl9pZCI6IjEifQ.1GtijuY9Xxeh-KCDqh1tV4b34cb-Afo_eaBWidTVCh0"
+}
+
+------------------------------------------------------
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2NDUxNjQ0MywiaWF0IjoxNzY0NDMwMDQzLCJqdGkiOiJmMTMwMDE2OWZlMjg0YzVjOTc3OWFiYTdiMDdlYmEyMiIsInVzZXJfaWQiOiIxIn0.erpzc39URCvzt6XFiVTZ_CDKwBz1pOYtnEoxDVz_Heg",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY0NDMwMzQzLCJpYXQiOjE3NjQ0MzAwNDMsImp0aSI6ImYzYWUxZDU5MGQ4MjRkZWNiMDFhNjY2N2E0OGY0ZDY0IiwidXNlcl9pZCI6IjEifQ.qhUx63kMlZm1tKHasz1VNVB52uJ2cJu5FDy-HSsPTnA"
+}
+
+
+daphne -p 8000 hacknight.asgi:application
+
+
+👉 Une explication générale de ton application (ce que fait ton API).
+
+👉 Une explication complète des scénarios :
+quand un utilisateur fait une action, quel fichier reçoit la requête, quels fichiers s’exécutent ensuite, jusqu’à la fin.
+
+👉 Une lecture détaillée du code, mot par mot, mais par blocs de 100 mots, et tu me dis “ok” pour continuer.
+
+Donc on commence
+
+
+
+
+👉 Une explication générale de ton application (ce que fait ton API).
+
+👉 Une explication complète des scénarios :
+quand un utilisateur fait une action, quel fichier reçoit la requête, quels fichiers s’exécutent ensuite, jusqu’à la fin.
+
+👉 Une lecture détaillée du code, mot par mot, mais par blocs de 100 mots, et tu me dis “ok” pour continuer.
+
+Donc on commence
+
+
+
+
+
+
+{
+    "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc2NDcwMTU0OSwiaWF0IjoxNzY0NjE1MTQ5LCJqdGkiOiJhMzkxYzYzNjdkZmE0MTc0YjIyNTlmZDkwMDc3ZjgzMSIsInVzZXJfaWQiOiIxIn0.2NnwFO38VoCZuLB1K0_7EH-fMrHk0JhBTAQLMkPzW_8",
+    "access": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY0NjE1NDQ5LCJpYXQiOjE3NjQ2MTUxNDksImp0aSI6IjBkNDg0YzBkYTUwOTQzNDJhMDc2N2I5OWY3OWJjZDRjIiwidXNlcl9pZCI6IjEifQ.scCoT5r8ed-NDMPXSaiPpujuZbqPC5nt8AzUqjanutE"
+}

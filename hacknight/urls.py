@@ -16,6 +16,7 @@ router.register(r'votes', VoteViewSet)
 router.register(r'mappoints', MapPointViewSet)
 
 
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),

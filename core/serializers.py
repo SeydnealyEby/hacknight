@@ -19,11 +19,13 @@ class SubmissionSerializer(serializers.ModelSerializer):
         fields = '__all__'
         
 
-
 class VoteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Vote
-        fields = '__all__'
+      
+        # → change to this:
+        fields = ['id', 'submission', 'score', 'comment', 'created_at']
+        read_only_fields = ['user']   # ← VERY IMPORTANT LINE
         
 # 2. serializers.py
 class MapPointSerializer(serializers.ModelSerializer):
